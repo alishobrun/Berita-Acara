@@ -5,110 +5,154 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kit Laporan 2299</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: audit desk, calm and exact; the report is the hero.
-   IDEA: a signed berita acara on a clipboard — figures first, then the lines that explain them.
-   PICTURE: the working tool itself: drop zone, then the key figure on a yellow slab, then the tables.
-   COLOUR and TYPE: white, ink #101418, warm yellow slab #ffd84a for the one key figure, slate; Manrope.
-   LAYOUT: sticky top bar with tabs; one column up to 1180px; tables scroll or stack on phones. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef0f3);--mut:light-dark(#5b6573,#9aa4b2);--line:light-dark(#e3e6ea,#262c35);--soft:light-dark(#f4f5f7,#171c23);--slab:#ffd84a;--slabInk:#101418;--plus:light-dark(#0f7a3d,#4cd38a);--minus:light-dark(#c0262d,#ff7a7f);--focus:light-dark(#1d4ed8,#8ab4ff)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE: sister tool of Basecamp 2299 — same calm, operational voice.
+   IDEA: Basecamp's own shell: navy rail, soft raised panels, orange accents.
+   PICTURE: the working tool itself under a navy hero; key figure in the navy KPI card.
+   COLOUR and TYPE: navy #0A1A4F, orange #F26B3A, soft grey-blue ground; Plus Jakarta Sans + JetBrains Mono numbers (Basecamp's).
+   LAYOUT: sidebar ≥960px, floating bottom menu on phones, one content column to 1180px. */
+:root{--navy-900:#0A1A4F;--navy-800:#0F2A7A;--navy-700:#16379A;--navy-50:#EEF2FB;--orange:#F26B3A;--orange-50:#FDEEE7;
+ --bg:#E4E8EF;--panel:#F7F8FB;--in:#FFFFFF;--line:#DDE3EE;--line-2:#C9D2E3;--fg:#16213D;--muted:#5E6A85;--good:#12876A;--good-50:#E3F4EE;--warn:#C98A00;--warn-50:#FCF3DC;--bad:#C2392B;--bad-50:#FBE7E4;
+ --sf-hi:#FFFFFF;--sf-lo:#AEB7C8;--edge:rgba(150,162,186,.38);--shadow:10px 10px 22px var(--sf-lo),-8px -8px 18px var(--sf-hi);--raise:6px 6px 14px var(--sf-lo),-5px -5px 12px var(--sf-hi);
+ --font:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;--wa:#ECE5DD;--plus:var(--good);--minus:var(--bad);color-scheme:light}
+:root[data-theme=dark]{--bg:#0B1220;--panel:#151E33;--in:#111A2C;--sf-hi:rgba(255,255,255,.04);--sf-lo:rgba(0,0,0,.55);--edge:rgba(148,163,196,.18);--fg:#E6EAF3;--muted:#9AA5BD;--line:#24304A;--line-2:#2D3A57;
+ --navy-50:#1A2440;--good:#4CC79F;--good-50:#0F2A23;--warn-50:#2E2510;--bad:#FF8A7E;--bad-50:#33171A;--orange-50:#33201A;--shadow:8px 8px 18px rgba(0,0,0,.5),-4px -4px 12px rgba(255,255,255,.025);--raise:5px 5px 12px rgba(0,0,0,.45),-3px -3px 8px rgba(255,255,255,.025);--wa:#1F2C33;color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0B1220;--panel:#151E33;--in:#111A2C;--sf-hi:rgba(255,255,255,.04);--sf-lo:rgba(0,0,0,.55);--edge:rgba(148,163,196,.18);--fg:#E6EAF3;--muted:#9AA5BD;--line:#24304A;--line-2:#2D3A57;--navy-50:#1A2440;--good:#4CC79F;--good-50:#0F2A23;--warn-50:#2E2510;--bad:#FF8A7E;--bad-50:#33171A;--orange-50:#33201A;--shadow:8px 8px 18px rgba(0,0,0,.5),-4px -4px 12px rgba(255,255,255,.025);--raise:5px 5px 12px rgba(0,0,0,.45),-3px -3px 8px rgba(255,255,255,.025);--wa:#1F2C33;color-scheme:dark}}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
-.wrap{max-width:1180px;margin:0 auto}
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:1180px;margin:0 auto;padding:10px max(4vw,16px)}
-.brand{font-weight:800;font-size:17px;margin-right:auto;white-space:nowrap}.brand small{font-weight:500;color:var(--mut);margin-left:6px}
-.tabs{display:flex;gap:4px;overflow-x:auto}
-button,.btn{font:600 15px/1 Manrope,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
-button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.drop:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.primary:disabled{opacity:.4;cursor:not-allowed}
-h1{font-size:clamp(28px,4vw,40px);line-height:1.08;margin:0 0 6px;text-wrap:balance}
-h2{font-size:22px;line-height:1.2;margin:28px 0 10px}
-p.lead{color:var(--mut);margin:0 0 18px;max-width:70ch}
-.drops{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px}
-.drop{border:2px dashed var(--line);border-radius:14px;padding:22px;background:var(--soft);cursor:pointer;transition:border-color .15s,background .15s}
-.drop.over{border-color:var(--ink);background:light-dark(#fff8d6,#2a2610)}
-.drop b{display:block;font-size:17px}.drop span{color:var(--mut);font-size:14px}
-.drop.ok{border-style:solid;border-color:var(--plus)}
-.drop input{display:none}
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr);gap:14px;margin-top:22px}
-.slab{background:var(--slab);color:var(--slabInk);border-radius:14px;padding:22px}
-.slab .k{font-size:14px;font-weight:600}.slab .v{font-size:clamp(34px,5vw,52px);font-weight:800;line-height:1.05;white-space:nowrap}.slab .s{font-size:14px;margin-top:6px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
-.stat{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.stat .k{font-size:13px;color:var(--mut)}.stat .v{font-size:clamp(16px,1.7vw,19px);font-weight:700;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
-.plus{color:var(--plus)}.minus{color:var(--minus)}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{font-size:13px;color:var(--mut);font-weight:600;background:var(--soft);position:sticky;top:0}
-td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-td input[type=text]{width:100%;min-width:160px;font:15px Manrope,sans-serif;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
-.tblbox{border:1px solid var(--line);border-radius:12px;max-height:560px;overflow:auto}
-.seg{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 10px}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-label.f{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
-label.f input,label.f textarea,label.f select{font:16px Manrope,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
-textarea{min-height:90px;resize:vertical}
-.chk{display:flex;align-items:center;gap:8px;font-size:15px}.chk input{width:20px;height:20px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
-.note{font-size:13px;color:var(--mut)}
-.flag{border-left:4px solid var(--slab);background:var(--soft);padding:10px 12px;border-radius:0 10px 10px 0;margin:6px 0;font-size:14px}
-.rows .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:8px 0;border-bottom:1px solid var(--line)}
-.rows .bar2{grid-column:1/-1;height:8px;background:var(--soft);border-radius:4px;overflow:hidden}.rows .bar2 i{display:block;height:100%;background:var(--ink)}
-.rows .lbl{font-size:14px}.rows .amt{font-weight:700;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 var(--font);-webkit-text-size-adjust:100%;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
 .hide{display:none!important}
-.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:18px}
-.card{display:block;text-align:left;white-space:normal;height:auto;min-height:150px;padding:20px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
-.card:hover{border-color:var(--ink)}.card b{display:block;font-size:19px;margin:8px 0 4px}.card span{color:var(--mut);font-size:14px;line-height:1.45}.card i{font-style:normal;font-size:26px}
-.card.soon{opacity:.55;cursor:default}
-pre.wa{white-space:pre-wrap;word-break:break-word;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px;font:15px/1.6 Manrope,sans-serif;margin:0}
-.brk td{border:0;padding:3px 0}.brk td.n{padding-left:12px}
-a.btn{display:inline-flex;align-items:center;text-decoration:none}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;z-index:20;max-width:90vw}
-dialog{border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);padding:0;width:min(720px,94vw)}
-dialog::backdrop{background:rgba(0,0,0,.45)}
-.dlg{padding:20px;max-height:85vh;overflow:auto}
-.dlg h3{margin:16px 0 8px;font-size:16px}
-.err{color:var(--minus);font-weight:600;margin-top:10px}
-.scroll{overflow-x:auto}
-@media(max-width:700px){.drops,.hero{grid-template-columns:minmax(0,1fr)}.brand small{display:none}.bar{flex-wrap:nowrap;gap:6px;padding-block:8px}.brand{font-size:15px}.bar button{padding:0 10px;font-size:14px}#btnSet span,.tab .l,#t-home{display:none}.bar .brand{font-size:14px}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.stack td.n{text-align:start}}
+.n,td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+/* shell */
+.shell{min-height:100vh}
+.side{display:none}
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.topbar-in{display:flex;align-items:center;gap:10px;padding:10px 16px;max-width:1240px;margin:0 auto}
+.logo{flex:none;width:40px;height:40px;border-radius:12px;overflow:hidden}.logo svg{width:100%;height:100%;display:block}
+.brand-t{display:flex;flex-direction:column;line-height:1.15;margin-right:auto}.brand-t b{font-size:16.5px;font-weight:800;color:var(--navy-900)}.brand-t small{font-size:11.5px;color:var(--muted);font-weight:600}
+:root[data-theme=dark] .brand-t b{color:var(--fg)}
+.icon-btn{width:44px;height:44px;border-radius:14px;border:0;background:var(--panel);color:var(--fg);display:grid;place-items:center;cursor:pointer;box-shadow:var(--raise);outline:1px solid var(--edge);flex:none}
+.icon-btn svg{width:20px;height:20px}
+main{padding:14px 16px calc(116px + env(safe-area-inset-bottom));max-width:1240px;margin:0 auto}
+.bnav{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;display:flex;justify-content:space-around;gap:2px;padding:8px 4px;border-radius:24px;background:color-mix(in srgb,var(--panel) 97%,transparent);outline:1px solid var(--edge);box-shadow:10px 10px 24px var(--sf-lo),-6px -6px 16px var(--sf-hi)}
+.side .tab,.bnav .tab{box-shadow:none;outline:0;background:transparent}
+.bnav .tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:transparent;color:var(--muted);font-weight:700;font-size:11.5px;padding:2px 0;cursor:pointer;min-height:52px}
+.bnav .ic{width:44px;height:30px;border-radius:12px;display:grid;place-items:center}.bnav svg{width:21px;height:21px}
+.bnav .tab[aria-selected=true]{color:var(--orange)}.bnav .tab[aria-selected=true] .ic{background:var(--orange-50)}
+@media(min-width:960px){
+ .shell{display:grid;grid-template-columns:252px minmax(0,1fr)}
+ .side{display:flex;flex-direction:column;position:sticky;top:0;height:100vh;background:#0A1A4F;color:#fff;padding:20px 14px}
+ .side .brand{display:flex;gap:12px;align-items:center;padding:4px 8px 22px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:14px}
+ .side .brand b{display:block;font-size:17px}.side .brand span{font-size:12px;opacity:.75}
+ .side nav{display:flex;flex-direction:column;gap:4px}
+ .side .tab{display:flex;justify-content:flex-start;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;border:0;background:transparent;color:rgba(255,255,255,.78);font-weight:600;cursor:pointer;text-align:left;min-height:44px}
+ .side .tab:hover{background:rgba(255,255,255,.08);color:#fff}
+ .side .tab[aria-selected=true]{background:#fff;color:#0F2A7A;box-shadow:inset 4px 0 0 var(--orange)}
+ .side .tab svg{width:20px;height:20px;flex:none}
+ .side-foot{margin-top:auto;font-size:12px;opacity:.6;padding:8px}
+ .bnav,.topbar .logo,.topbar .brand-t small{display:none}
+ main{padding:20px 28px 48px}
+}
+/* parts */
+.hero{background:linear-gradient(135deg,#0A1A4F,#0F2A7A 60%,#16379A);color:#fff;border-radius:20px;padding:22px;border-bottom:4px solid var(--orange);box-shadow:var(--shadow);margin-bottom:18px}
+.hero h2{margin:0;font-size:clamp(22px,3vw,28px);line-height:1.15;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+.hero p{margin:8px 0 0;opacity:.85;max-width:70ch}
+.sec-lab{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:24px 6px 10px}
+.card{background:var(--panel);border:1px solid rgba(255,255,255,.9);outline:1px solid var(--edge);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.9);border-radius:20px;padding:18px;margin-top:18px}
+:root[data-theme=dark] .card{border-color:transparent;box-shadow:var(--shadow)}
+.card h3{margin:0 0 4px;font-size:17px;font-weight:800}.card .sub{margin:0 0 14px;color:var(--muted);font-size:13.5px}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:16px;border:0;background:var(--panel);color:var(--navy-800);font-weight:700;cursor:pointer;white-space:nowrap;outline:1px solid var(--edge);box-shadow:var(--raise);text-decoration:none}
+:root[data-theme=dark] button,:root[data-theme=dark] .btn{color:var(--fg)}
+button:active,.btn:active{transform:translateY(1px)}
+.primary{background:var(--navy-800)!important;color:#fff!important;outline:0}
+.orange{background:var(--orange)!important;color:#fff!important;outline:0}
+.primary:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.drop:focus-visible,.btn:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.drops{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}
+.drop{display:block;border:2px dashed var(--line-2);border-radius:20px;padding:24px 18px;text-align:center;background:var(--panel);cursor:pointer;transition:.15s;box-shadow:var(--raise)}
+.drop:hover,.drop.over{border-color:var(--navy-700);background:var(--navy-50)}
+.drop b{display:block;font-size:17px;color:var(--navy-800);margin-bottom:4px}:root[data-theme=dark] .drop b{color:var(--fg)}
+.drop span{color:var(--muted);font-size:13.5px;overflow-wrap:anywhere}
+.drop.ok{border-style:solid;border-color:var(--good);background:var(--good-50)}
+.drop input{display:none}
+.top2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px;margin-top:18px}
+.top2.eq{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.slab{background:linear-gradient(135deg,#0A1A4F,#0F2A7A 60%,#16379A);color:#fff;border-radius:20px;padding:22px;border-bottom:4px solid var(--orange);box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:center}
+.slab .k{font-size:13px;font-weight:700;opacity:.85}.slab .v{font-family:var(--font);font-size:clamp(28px,3.3vw,42px);font-weight:800;line-height:1.05;letter-spacing:-.02em;overflow-wrap:anywhere;margin:4px 0}.slab .s{font-size:13px;opacity:.85}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;align-content:start}
+.stat{background:var(--panel);border-radius:16px;padding:12px 14px;outline:1px solid var(--edge);box-shadow:var(--raise)}
+.stat .k{font-size:12.5px;color:var(--muted);font-weight:600}.stat .v{font-family:var(--mono);font-size:clamp(15px,1.6vw,18px);font-weight:600;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.plus{color:var(--good)}.minus{color:var(--bad)}
+.tblbox{border-radius:14px;max-height:560px;overflow:auto;background:var(--in);outline:1px solid var(--edge)}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{background:#0A1A4F;color:#fff;font-weight:700;position:sticky;top:0;z-index:1;font-size:13px}
+tfoot th{background:#0A1A4F;color:#fff;position:sticky;bottom:0}
+td.n{font-size:13.5px}
+tbody tr:hover td{background:color-mix(in srgb,var(--navy-50) 60%,transparent)}
+td input[type=text]{width:100%;min-width:160px;padding:8px 10px;border:1px solid var(--line-2);border-radius:10px;background:var(--in);font-size:15px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:16px;background:var(--panel);outline:1px solid var(--edge);box-shadow:var(--raise);margin:4px 0 12px}
+.seg button{box-shadow:none;outline:0;background:transparent;color:var(--muted);border-radius:12px;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--navy-800);color:#fff;box-shadow:4px 4px 10px var(--sf-lo)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700}
+label.f input,label.f textarea,label.f select{min-height:48px;font-size:16px;padding:11px 14px;border:1px solid var(--line-2);border-radius:14px;background:var(--in);font-weight:500}
+label.f input:focus,label.f select:focus,label.f textarea:focus{border-color:var(--navy-700);box-shadow:0 0 0 3px rgba(22,55,154,.15);outline:0}
+textarea{min-height:96px;resize:vertical}
+.chk{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600}.chk input{width:20px;height:20px;accent-color:#0F2A7A}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.note{font-size:13px;color:var(--muted)}
+.flag{border-left:4px solid var(--warn);background:var(--warn-50);padding:11px 14px;border-radius:0 14px 14px 0;margin:10px 0 0;font-size:14px}
+.flag.ok{border-color:var(--good);background:var(--good-50)}.flag.bad{border-color:var(--bad);background:var(--bad-50)}
+.rows .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rows .r:last-child{border-bottom:0}
+.rows .bar2{grid-column:1/-1;height:8px;background:var(--navy-50);border-radius:99px;overflow:hidden}.rows .bar2 i{display:block;height:100%;background:var(--orange);border-radius:99px}
+.rows .lbl{font-size:14px;font-weight:600}.rows .amt{font-family:var(--mono);font-weight:600;white-space:nowrap;text-align:right}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.mcard{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;white-space:normal;height:auto;min-height:170px;padding:20px;border-radius:20px;background:var(--panel);color:var(--fg);box-shadow:var(--shadow);outline:1px solid var(--edge)}
+.mcard .mi{width:46px;height:46px;border-radius:14px;background:var(--orange-50);color:var(--orange);display:grid;place-items:center;margin-bottom:6px}.mcard .mi svg{width:24px;height:24px}
+.mcard b{font-size:18px;color:var(--navy-900)}:root[data-theme=dark] .mcard b{color:var(--fg)}
+.mcard span{color:var(--muted);font-size:14px;font-weight:500;line-height:1.45}
+pre.wa{white-space:pre-wrap;word-break:break-word;background:var(--wa);border-radius:14px;padding:14px;font:14.5px/1.6 var(--font);margin:0}
+.brk td{border:0;padding:4px 0;background:transparent!important}.brk td.n{padding-left:12px}
+.toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#0A1A4F;color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;z-index:60;max-width:90vw}
+@media(min-width:960px){.toast{bottom:24px}}
+dialog{border:0;border-radius:22px;background:var(--panel);color:var(--fg);padding:0;width:min(720px,94vw);box-shadow:0 20px 50px rgba(0,0,0,.3);border-top:6px solid var(--orange)}
+dialog::backdrop{background:rgba(10,26,79,.5)}
+.dlg{padding:22px;max-height:85vh;overflow:auto}.dlg h2{margin:0 0 4px;font-size:22px;font-weight:800}.dlg h3{margin:18px 0 8px;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.err{background:var(--bad-50);color:var(--bad);border-radius:12px;padding:12px 14px;font-weight:600;margin-top:12px}
+.foot{font-size:12.5px;color:var(--muted);margin:24px 6px 0}
+@media(max-width:760px){.drops,.top2,.top2.eq{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}
+ .stack thead{display:none}.stack,.stack tbody{display:block}
+ .stack tr{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;padding:12px 14px;margin:10px;border:1px solid var(--edge);border-radius:16px;background:var(--panel)}
+ .stack td{display:flex;flex-direction:column;gap:2px;padding:0;border:0;text-align:left;white-space:normal}
+ .stack td::before{content:attr(data-l);font-family:var(--font);font-size:11.5px;font-weight:700;color:var(--muted)}
+ .stack td:empty{display:none}.stack td.n{text-align:left}.stack td:has(input[type=text]){grid-column:1/-1}
+ .stack tfoot{display:block}.stack tfoot tr{display:flex;justify-content:space-between;background:#0A1A4F;color:#fff;margin:10px}.stack tfoot th{position:static;padding:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header><div class="bar">
-  <div class="brand">Kit Laporan 2299<small>EIGER Kartasura</small></div>
-  <nav class="tabs" role="tablist">
-    <button class="tab" role="tab" id="t-home" data-v="home">Beranda</button>
-    <button class="tab" role="tab" id="t-ba" data-v="ba">BA<span class="l"> Blind Counting</span></button>
-    <button class="tab" role="tab" id="t-kas" data-v="kas"><span class="l">Rekap </span>Kas</button>
-    <button class="tab" role="tab" id="t-lem" data-v="lem">Lembur</button>
-  </nav>
-  <button id="btnSet" aria-label="Isi data toko">⚙<span> Data toko</span></button>
-</div></header>
-
+<div class="shell">
+<aside class="side"><div class="brand"><div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="lgc"><circle cx="32" cy="32" r="21"/></clipPath></defs><rect width="64" height="64" rx="15" fill="#0A1A4F"/><circle cx="32" cy="32" r="26" fill="none" stroke="#F26B3A" stroke-width="3.5"/><circle cx="32" cy="32" r="21.5" fill="#FDF3EC"/><g clip-path="url(#lgc)"><circle cx="32" cy="24" r="7" fill="#F26B3A"/><path d="M9 40 L27 19 L34 27 L39 22 L56 40 Z" fill="#0A1A4F"/><path d="M27 19 L31 24 L28 23.5 L26.5 26 L24.5 23.5 L23 24 Z" fill="#fff"/><rect x="9" y="40" width="46" height="16" fill="#1E3A8A"/><path d="M10 44 q3.5 -2.5 7 0 t7 0 t7 0 t7 0 t7 0 t7 0" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></g></svg></div><div><b>Kit Laporan 2299</b><span>EIGER A. Yani Kartasura</span></div></div><nav role="tablist"><button class="tab" role="tab" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Beranda</button><button class="tab" role="tab" data-v="ba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v3h6V3M9 11h6M9 15h4"/></svg>BA Blind Counting</button><button class="tab" role="tab" data-v="kas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/></svg>Rekap Kas</button><button class="tab" role="tab" data-v="lem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Lembur RA</button></nav><div class="side-foot">Teman Basecamp 2299 · file diolah di perangkat</div></aside>
+<div class="col">
+<header class="topbar"><div class="topbar-in"><div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="lgc2"><circle cx="32" cy="32" r="21"/></clipPath></defs><rect width="64" height="64" rx="15" fill="#0A1A4F"/><circle cx="32" cy="32" r="26" fill="none" stroke="#F26B3A" stroke-width="3.5"/><circle cx="32" cy="32" r="21.5" fill="#FDF3EC"/><g clip-path="url(#lgc2)"><circle cx="32" cy="24" r="7" fill="#F26B3A"/><path d="M9 40 L27 19 L34 27 L39 22 L56 40 Z" fill="#0A1A4F"/><path d="M27 19 L31 24 L28 23.5 L26.5 26 L24.5 23.5 L23 24 Z" fill="#fff"/><rect x="9" y="40" width="46" height="16" fill="#1E3A8A"/><path d="M10 44 q3.5 -2.5 7 0 t7 0 t7 0 t7 0 t7 0 t7 0" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></g></svg></div><div class="brand-t"><b id="pgTitle">Kit Laporan 2299</b><small>EIGER A. Yani Kartasura</small></div><button class="icon-btn" id="btnTheme" aria-label="Ganti terang/gelap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button><button class="icon-btn" id="btnSet" aria-label="Isi data toko"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></header>
 <main>
-<section id="v-home" class="band"><div class="wrap">
-  <h1>Kit Laporan Toko 2299</h1>
-  <p class="lead">Alat harian Store Leader: masukkan file ekspor atau isi form singkat, laporan siap diunduh atau disalin ke WhatsApp.</p>
+<section id="v-home"><div class="wrap">
+  <div class="hero"><h2>Kit Laporan Toko 2299</h2><p>Alat harian Store Leader: masukkan file ekspor atau isi form singkat, laporan siap diunduh atau disalin ke WhatsApp.</p></div>
+  <div class="sec-lab">Menu laporan</div>
   <div class="menu">
-    <button class="card" data-go="ba"><i>📋</i><b>BA Blind Counting</b><span>File detail blind counting WMS → BA selisih plus/minus per SKU, Excel siap tanda tangan.</span></button>
-    <button class="card" data-go="kas"><i>💵</i><b>Rekap Kas</b><span>Export PettyCash CARE → saldo, pengeluaran per akun, pengajuan penggantian, transaksi yang perlu dicek.</span></button>
-    <button class="card" data-go="lem"><i>⏱</i><b>Lembur RA</b><span>Isi gaji, jam lembur dan alasan → biaya lembur sesuai PP 35/2021, teks siap kirim WhatsApp.</span></button>
+    <button class="mcard" data-go="ba"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v3h6V3M9 11h6M9 15h4"/></svg></span><b>BA Blind Counting</b><span>File detail blind counting WMS → BA selisih plus/minus per SKU, Excel siap tanda tangan.</span></button>
+    <button class="mcard" data-go="kas"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/></svg></span><b>Rekap Kas</b><span>Export PettyCash CARE → saldo, pengeluaran per akun, pengajuan penggantian, transaksi yang perlu dicek.</span></button>
+    <button class="mcard" data-go="lem"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span><b>Lembur RA</b><span>Isi gaji, jam lembur dan alasan → biaya lembur sesuai PP 35/2021, teks siap kirim WhatsApp.</span></button>
   </div>
 </div></section>
 <!-- ============ BA BLIND COUNTING ============ -->
-<section id="v-ba" class="band"><div class="wrap">
-  <h1>BA Blind Counting</h1>
-  <p class="lead">Masukkan file detail blind counting dari WMS. Selisih dihitung per SKU (semua bin dijumlah), lalu BA siap tanda tangan bisa diunduh sebagai Excel.</p>
+<section id="v-ba"><div class="wrap">
+  <div class="hero"><h2>BA Blind Counting</h2><p>Masukkan file detail blind counting dari WMS. Selisih dihitung per SKU (semua bin dijumlah), lalu BA siap tanda tangan bisa diunduh sebagai Excel.</p></div>
   <div class="drops">
     <label class="drop" id="dBC" tabindex="0"><input type="file" accept=".xlsx,.xls,.csv" id="fBC">
       <b>⇪ File detail blind counting</b><span id="dBCt">Seret ke sini atau ketuk untuk memilih: blind_counting_details_BCP….xlsx</span></label>
@@ -118,25 +162,25 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
   <div id="baErr" class="err hide"></div>
 
   <div id="baOut" class="hide">
-    <div class="hero">
+    <div class="top2">
       <div class="slab"><div class="k">Akurasi blind counting</div><div class="v" id="baAcc">–</div><div class="s" id="baAccS"></div></div>
       <div class="stats" id="baStats"></div>
     </div>
     <div id="baFlags"></div>
 
-    <h2>Rincian selisih per SKU</h2>
+    <div class="card"><h3>Rincian selisih per SKU</h3>
     <div class="seg" role="group" aria-label="Jenis selisih">
       <button data-k="minus" aria-pressed="true">Minus</button>
       <button data-k="plus" aria-pressed="false">Plus</button>
       <button data-k="move" aria-pressed="false">Pindah bin (bersih 0)</button>
     </div>
     <p class="note">Hilangkan centang untuk mengeluarkan baris dari BA. Kolom keterangan terisi dari remark WMS dan bisa diubah.</p>
-    <div class="tblbox"><table class="stack" id="baTbl"></table></div>
+    <div class="tblbox"><table class="stack" id="baTbl"></table></div></div>
 
-    <h2>Ringkasan per kategori</h2>
-    <div class="tblbox scroll" style="max-height:380px"><table id="mcTbl"></table></div>
+    <div class="card"><h3>Ringkasan per kategori</h3><p class="sub">Diurutkan dari selisih nilai paling minus.</p>
+    <div class="tblbox" style="max-height:380px"><table id="mcTbl"></table></div></div>
 
-    <h2>Isi berita acara</h2>
+    <div class="card"><h3>Isi berita acara</h3><p class="sub">Tanggal, nomor dan catatan yang tercetak di BA.</p>
     <div class="form">
       <label class="f">Tanggal BA<input type="date" id="baDate"></label>
       <label class="f">Nomor BA<input type="text" id="baNo" placeholder="contoh: 001/BA-BC/2299/XII/2026"></label>
@@ -144,14 +188,13 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
       <label class="f" style="grid-column:1/-1">Rincian &amp; keterangan<textarea id="baNote" placeholder="Contoh: Selisih minus kategori Kitchenware sudah ditelusuri bersama tim, menunggu konfirmasi transfer dari toko lain."></textarea></label>
     </div>
     <label class="chk" style="margin-top:10px"><input type="checkbox" id="baMove"> Sertakan daftar pindah bin (selisih bersih 0) di BA</label>
-    <div class="actions"><button class="primary" id="baDl">⬇ Unduh BA Excel</button><span class="note" id="baDlN"></span></div>
+    <div class="actions"><button class="primary" id="baDl">⬇ Unduh BA Excel</button><span class="note" id="baDlN"></span></div></div>
   </div>
 </div></section>
 
 <!-- ============ REKAP KAS ============ -->
-<section id="v-kas" class="band hide"><div class="wrap">
-  <h1>Rekap Kas Kecil</h1>
-  <p class="lead">Masukkan export PettyCash satu bulan dari CARE. Saldo awal, penerimaan, pengeluaran per akun dan saldo akhir dihitung otomatis dan dicocokkan dengan saldo sistem.</p>
+<section id="v-kas" class="hide"><div class="wrap">
+  <div class="hero"><h2>Rekap Kas Kecil</h2><p>Masukkan export PettyCash satu bulan dari CARE. Saldo awal, penerimaan, pengeluaran per akun dan saldo akhir dihitung otomatis dan dicocokkan dengan saldo sistem.</p></div>
   <div class="drops" style="grid-template-columns:minmax(0,1fr)">
     <label class="drop" id="dPC" tabindex="0"><input type="file" accept=".xlsx,.xls,.csv" id="fPC">
       <b>⇪ File PettyCash</b><span id="dPCt">Seret ke sini atau ketuk untuk memilih: …_PettyCash.xlsx</span></label>
@@ -159,38 +202,37 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
   <div id="kasErr" class="err hide"></div>
 
   <div id="kasOut" class="hide">
-    <div class="hero">
+    <div class="top2">
       <div class="slab"><div class="k">Pengajuan penggantian kas</div><div class="v" id="kasClaim">–</div><div class="s" id="kasClaimS"></div></div>
       <div class="stats" id="kasStats"></div>
     </div>
     <div id="kasCheck"></div>
 
-    <h2>Pengeluaran per akun</h2>
-    <div class="rows" id="kasGL"></div>
+    <div class="card"><h3>Pengeluaran per akun</h3>
+    <div class="rows" id="kasGL"></div></div>
 
-    <h2>Perlu dicek <span class="note" id="kasFlagN"></span></h2>
-    <div id="kasFlags"></div>
+    <div class="card"><h3>Perlu dicek <span class="note" id="kasFlagN"></span></h3>
+    <div id="kasFlags"></div></div>
 
-    <h2>Rincian transaksi</h2>
+    <div class="card"><h3>Rincian transaksi</h3>
     <div class="actions" style="margin-top:0">
       <label class="f" style="flex:1 1 220px">Cari<input type="text" id="kasQ" placeholder="keterangan, akun, no. bukti"></label>
       <label class="f" style="flex:1 1 220px">Akun<select id="kasF"><option value="">Semua akun</option></select></label>
     </div>
-    <div class="tblbox" style="margin-top:10px"><table class="stack" id="kasTbl"></table></div>
+    <div class="tblbox" style="margin-top:12px"><table class="stack" id="kasTbl"></table></div></div>
 
-    <h2>Isi laporan</h2>
+    <div class="card"><h3>Isi laporan</h3>
     <div class="form">
       <label class="f">Tanggal laporan<input type="date" id="kasDate"></label>
       <label class="f" style="grid-column:1/-1">Catatan<textarea id="kasNote" placeholder="Catatan tambahan untuk laporan (opsional)"></textarea></label>
     </div>
-    <div class="actions"><button class="primary" id="kasDl">⬇ Unduh Excel siap tanda tangan</button><span class="note" id="kasDlN"></span></div>
+    <div class="actions"><button class="primary" id="kasDl">⬇ Unduh Excel siap tanda tangan</button><span class="note" id="kasDlN"></span></div></div>
   </div>
 </div></section>
-<section id="v-lem" class="band hide"><div class="wrap">
-  <h1>Lembur RA</h1>
-  <p class="lead">Upah sejam = (gaji pokok + tunjangan tetap) ÷ 173. Hari kerja: jam pertama 1,5×, jam berikutnya 2×. Hari libur: 2×, lalu 3× dan 4× (PP 35/2021).</p>
-  <div class="hero" style="margin-top:0">
-    <div>
+<section id="v-lem" class="hide"><div class="wrap">
+  <div class="hero"><h2>Lembur RA</h2><p>Upah sejam = (gaji pokok + tunjangan tetap) ÷ 173. Hari kerja: jam pertama 1,5×, jam berikutnya 2×. Hari libur: 2×, lalu 3× dan 4× (PP 35/2021).</p></div>
+  <div class="top2 eq" style="margin-top:0">
+    <div class="card" style="margin-top:0"><h3>Data lembur</h3><p class="sub">Pilih RA tersimpan atau isi baru.</p>
       <div class="form">
         <label class="f" style="grid-column:1/-1">RA tersimpan<select id="lRA"><option value="">– isi baru –</option></select></label>
         <label class="f">NIK<input type="text" id="lNik" inputmode="numeric"></label>
@@ -216,19 +258,21 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
       <div class="slab"><div class="k">Biaya lembur</div><div class="v" id="lTot">Rp 0</div><div class="s" id="lTotS">Isi gaji dan jam lembur</div></div>
       <table class="brk" id="lBrk" style="margin:12px 0"></table>
       <div id="lWarn"></div>
-      <h2 style="margin-top:14px">Teks WhatsApp</h2>
+      <div class="card"><h3>Teks WhatsApp</h3><p class="sub">Salin lalu tempel di grup.</p>
       <pre class="wa" id="lTxt"></pre>
-      <div class="actions"><button class="primary" id="lCopy">Salin teks</button><a class="btn" id="lWA" href="https://wa.me/" target="_blank" rel="noopener">Buka WhatsApp</a><button id="lAdd">+ Simpan ke rekap</button></div>
-      <p class="note" id="lCopyN"></p>
+      <div class="actions"><button class="orange" id="lCopy">Salin teks</button><a class="btn" id="lWA" href="https://wa.me/" target="_blank" rel="noopener">Buka WhatsApp</a><button id="lAdd">+ Simpan ke rekap</button></div>
+      <p class="note" id="lCopyN"></p></div>
     </div>
   </div>
-  <h2>Rekap lembur <span class="note" id="lRekN"></span></h2>
+  <div class="card"><h3>Rekap lembur <span class="note" id="lRekN"></span></h3><p class="sub">Tersimpan di perangkat ini sampai dikosongkan.</p>
   <div class="tblbox"><table class="stack" id="lRek"></table></div>
-  <div class="actions"><button id="lCopyAll">Salin semua teks</button><button id="lXl">⬇ Unduh rekap Excel</button><button id="lClr">Kosongkan rekap</button><span class="note" id="lXlN"></span></div>
-  <p class="note">Gaji RA hanya tersimpan di browser perangkat ini. Batas lembur PP 35/2021: 4 jam/hari dan 18 jam/minggu.</p>
+  <div class="actions"><button id="lCopyAll">Salin semua teks</button><button id="lXl">⬇ Unduh rekap Excel</button><button id="lClr">Kosongkan rekap</button><span class="note" id="lXlN"></span></div></div>
+  <p class="foot">Gaji RA hanya tersimpan di browser perangkat ini. Batas lembur PP 35/2021: 4 jam/hari dan 18 jam/minggu.</p>
 </div></section>
-<p class="note band" style="padding-top:0">File diolah di perangkat ini saja dan tidak dikirim ke mana pun. Data toko & penanda tangan tersimpan di browser ini.</p>
+<p class="foot">File diolah di perangkat ini saja dan tidak dikirim ke mana pun. Data toko & penanda tangan tersimpan di browser ini.</p>
 </main>
+</div></div>
+<nav class="bnav" role="tablist"><button class="tab" role="tab" data-v="home"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>Beranda</button><button class="tab" role="tab" data-v="ba"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v3h6V3M9 11h6M9 15h4"/></svg></span>BA BC</button><button class="tab" role="tab" data-v="kas"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/></svg></span>Kas</button><button class="tab" role="tab" data-v="lem"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span>Lembur</button></nav>
 
 <dialog id="dlgSet"><form class="dlg" method="dialog" id="setForm">
   <h2 style="margin-top:0">Data toko</h2>
@@ -288,9 +332,11 @@ $('#btnSet').onclick=()=>{const f=$('#setForm');for(const k in DEF)if(f.elements
 $('#dlgSet').addEventListener('close',()=>{if($('#dlgSet').returnValue!=='save')return;const f=$('#setForm');for(const k in DEF)if(f.elements[k])S[k]=f.elements[k].value.trim();store.set('kit2299.set',S);toast('Data toko tersimpan');if(typeof renderLem==='function')renderLem()});
 
 /* ---------- routing ---------- */
-const VIEWS=['home','ba','kas','lem'];const show=v=>{if(!VIEWS.includes(v))v='home';VIEWS.forEach(x=>$('#v-'+x).classList.toggle('hide',x!==v));$$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v))};
-$$('.tab').forEach(t=>t.onclick=()=>{location.hash=t.dataset.v;show(t.dataset.v)});$$('[data-go]').forEach(c=>c.onclick=()=>{location.hash=c.dataset.go;show(c.dataset.go);scrollTo(0,0)});
-addEventListener('hashchange',()=>show(location.hash.slice(1)));show(location.hash.slice(1));
+const VIEWS=['home','ba','kas','lem'];const show=v=>{if(!VIEWS.includes(v))v='home';VIEWS.forEach(x=>$('#v-'+x).classList.toggle('hide',x!==v));$('#pgTitle').textContent=matchMedia('(min-width:960px)').matches?({home:'Beranda',ba:'BA Blind Counting',kas:'Rekap Kas',lem:'Lembur RA'})[v]:'Kit Laporan 2299';$$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v))};
+$$('.tab').forEach(t=>t.onclick=()=>{location.hash=t.dataset.v;show(t.dataset.v);scrollTo(0,0)});$$('[data-go]').forEach(c=>c.onclick=()=>{location.hash=c.dataset.go;show(c.dataset.go);scrollTo(0,0)});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));addEventListener('resize',()=>{clearTimeout(window._rz);window._rz=setTimeout(()=>show(location.hash.slice(1)),150)});
+const applyTheme=t=>{if(t)document.documentElement.setAttribute('data-theme',t);else document.documentElement.removeAttribute('data-theme')};applyTheme(store.get('kit2299.theme',''));
+$('#btnTheme').onclick=()=>{const cur=document.documentElement.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const n=cur==='dark'?'light':'dark';applyTheme(n);store.set('kit2299.theme',n)};show(location.hash.slice(1));
 
 /* ---------- file helpers ---------- */
 const libsReady=()=>new Promise((res,rej)=>{let n=0;const t=setInterval(()=>{if(window.XLSX&&window.ExcelJS){clearInterval(t);res()}else if(++n>150){clearInterval(t);rej(new Error('Pustaka Excel gagal dimuat. Periksa koneksi internet lalu muat ulang.'))}},100)});
@@ -436,8 +482,8 @@ async function loadPC(file){setErr('#kasErr');try{const rows=await readRows(file
 function renderPC(){const p=PC;$('#kasOut').classList.remove('hide');$('#kasClaim').textContent=rp(p.Cr);
   $('#kasClaimS').textContent=`Total pengeluaran ${p.month} · ${p.T.filter(t=>t.c).length} transaksi`;
   $('#kasStats').innerHTML=[['Saldo awal',rp(p.open)],['Penerimaan',`<span class="plus">${rp(p.D)}</span>`],['Pengeluaran',`<span class="minus">${rp(p.Cr)}</span>`],['Saldo akhir',rp(p.close)],['Lokasi',esc(p.loc||S.kode)],['Periode',p.month]].map(([k,v])=>`<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
-  const ok=Math.abs(p.calc-p.close)<0.5;$('#kasCheck').innerHTML=ok?`<div class="flag" style="border-color:var(--plus)">Cocok dengan sistem: saldo awal ${rp(p.open)} + penerimaan ${rp(p.D)} − pengeluaran ${rp(p.Cr)} = ${rp(p.close)}.</div>`
-    :`<div class="flag" style="border-color:var(--minus)"><b>Tidak cocok:</b> hasil hitung ${rp(p.calc)}, saldo sistem ${rp(p.close)} (selisih ${rp(p.close-p.calc)}).</div>`;
+  const ok=Math.abs(p.calc-p.close)<0.5;$('#kasCheck').innerHTML=ok?`<div class="flag ok">Cocok dengan sistem: saldo awal ${rp(p.open)} + penerimaan ${rp(p.D)} − pengeluaran ${rp(p.Cr)} = ${rp(p.close)}.</div>`
+    :`<div class="flag bad"><b>Tidak cocok:</b> hasil hitung ${rp(p.calc)}, saldo sistem ${rp(p.close)} (selisih ${rp(p.close-p.calc)}).</div>`;
   const mx=Math.max(...p.glC.map(g=>g.v),1);$('#kasGL').innerHTML=p.glC.map(g=>`<div class="r"><div class="lbl">${esc(g.gl)} <span class="note">· ${g.n}×</span></div><div class="amt">${rp(g.v)} <span class="note">${(g.v/p.Cr*100).toFixed(1).replace('.',',')}%</span></div><div class="bar2"><i style="width:${(g.v/mx*100).toFixed(1)}%"></i></div></div>`).join('')+
     (p.glD.length?`<p class="note" style="margin-top:12px">Penerimaan: ${p.glD.map(g=>`${esc(g.gl)} ${rp(g.v)}`).join(' · ')}</p>`:'');
   $('#kasFlagN').textContent=p.flags.length?`· ${p.flags.length} transaksi`:'· tidak ada';
